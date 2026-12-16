@@ -19,6 +19,7 @@ public class Sesion1 {
         ejecutarProceso(comando);
     }
 
+    /* Para Windows (cmd y /c)
     public static void ejecutarProceso(String comando) throws IOException {
         boolean windows = System.getProperty("os.name").toLowerCase().contains("win");
         ProcessBuilder builder;
@@ -32,6 +33,25 @@ public class Sesion1 {
 
             String linea;
             while ((linea = reader.readLine()) != null){
+                System.out.println(linea);
+            }
+        }
+    }*/
+
+    // Para Linux (bash y -c)
+    public static void ejecutarProceso(String comando) throws IOException {
+        boolean linux = System.getProperty("os.name").toLowerCase().contains("lin");
+        ProcessBuilder builder;
+        if (linux) {
+            builder = new ProcessBuilder("bash", "-c", comando);
+            System.out.println("Iniciando el proceso.");
+            long inicio = System.currentTimeMillis();
+            Process proceso = builder.start();
+
+            BufferedReader reader = new BufferedReader((new InputStreamReader(proceso.getInputStream())));
+
+            String linea;
+            while ((linea = reader.readLine()) != null) {
                 System.out.println(linea);
             }
         }
