@@ -41,6 +41,6 @@ public class Sesion1_Redes_Cliente_Grabada {
             System.out.println("No podemos hacer la comprobación.");
             return;
         }
-        cliente(args[1]);
+        cliente(args[0]);
     }
 }
