@@ -42,4 +42,7 @@ Así, una espera del cliente A no obliga al hilo del cliente B a esperar tambié
 
 Esto permite concurrencia, pero no significa que todos los hilos estén ejecutándose físicamente al mismo tiempo en cada instante.
 
+# Ejercicio para casa
+
+Realiza un servidor que pueda tener de manera simultánea un total de 50 conexiones.
 
